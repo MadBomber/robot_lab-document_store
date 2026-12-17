@@ -16,3 +16,12 @@ group :development, :test do
   gem 'rubocop'
   gem 'simplecov'
 end
+
+# tokenizers (a dependency of fastembed) has no release that builds on Ruby 4.1
+# yet. Upstream master already carries the fix (magnus 0.9, rb-sys 0.9.130);
+# this temporary fork's ruby-4.1 branch tracks it. Building from git needs a
+# Rust toolchain, so older Rubies keep using the precompiled release.
+# Remove once tokenizers > 0.7.0 is released.
+if Gem::Version.new(RUBY_VERSION) >= Gem::Version.new('4.1')
+  gem 'tokenizers', github: 'MadBomber/robot_lab-tokenizer', branch: 'ruby-4.1'
+end

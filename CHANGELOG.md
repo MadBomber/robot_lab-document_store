@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+### Changed
+
+- Requires `robot_lab` 0.6.3 or newer (adds the `RobotLab::Delegate` tool and binds each tool in a robot's `local_tools` to that robot on every run).
+
 ### Fixed
 
 - **Lazy fastembed model initialisation is now thread-safe.** Concurrent first calls to `store` load the model exactly once; a dedicated mutex guards only the initialisation and is never held while embedding.
